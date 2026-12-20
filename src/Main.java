@@ -1,33 +1,32 @@
 public class Main {
+
+    // Polymorfism: samma metod tar superklassen Biljett som parameter
+    public static void visaBiljett(Biljett biljett) {
+        System.out.println(biljett.inpasseringsKontroll());
+    }
+
     public static void main(String[] args) {
         System.out.println("BioBiljett");
 
-        int age = 70;
-        boolean member = true;
+        // Objekten från din kod: Liam (barn), Simone (vuxen), Ingrid (pensionär)
+        Barn liam = new Barn("Liam", 15, true);
+        Vuxen simone = new Vuxen("Simone", 30, true);
+        Pensionar ingrid = new Pensionar("Anna", 70, true);
 
-        String name = "";
-        String ticketType = "";
-        double priceBefore = 0.0;
-        double priceAfter = 0.0;
-
-        if (age < 18) {
-            name = "Liam";
-            ticketType = "Barnbiljett";
-            priceBefore = 100.0;
-            priceAfter = priceBefore - 20.0;
-        } else if (age >= 70) {
-            name = "Anna";
-            ticketType = "Pensionärsbiljett";
-            priceBefore = 120.0;
-            priceAfter = priceBefore - 20.0;
-        } else {
-            name = "Simone";
-            ticketType = "Vuxenbiljett";
-            priceBefore = 170.50;
-            priceAfter = priceBefore - 20.0;
+        // For-loop som går igenom alla biljetter
+        Biljett[] biljetter = { liam, simone, ingrid };
+        for (int i = 0; i < biljetter.length; i++) {
+            visaBiljett(biljetter[i]);
         }
 
-        System.out.println(ticketType + " - " + name + " (" + age + " år): Före rea " + priceBefore + " kr, Efter rea " + priceAfter + " kr");
+        // Test av regeln: försöker sätta felaktig rabatt (75%)
+        System.out.println("\n--- Test av rabattregeln ---");
+        simone.setRabattProcent(75.0);
+        System.out.println("Kontroll efter felaktigt värde: Simons rabatt är fortfarande "
+                + simone.getRabattProcent() + " %.");
+
+        // Visar räknaren och konstanten
+        System.out.println("Antal biljetter: " + Biljett.getAntalBiljetter());
+        System.out.println("Maximal rabatt: " + Biljett.MAX_RABATT + " %");
     }
 }
-
