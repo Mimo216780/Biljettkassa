@@ -8,13 +8,13 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("BioBiljett");
 
-        // Objekten från din kod: Liam (barn), Simone (vuxen), Ingrid (pensionär)
+        // Objekt kod: Liam (barn), Simone (vuxen), Ingrid (pensionär)
         Barn liam = new Barn("Liam", 15, true);
         Vuxen simone = new Vuxen("Simone", 30, true);
-        Pensionar ingrid = new Pensionar("Anna", 70, true);
+        Pensionar Anna = new Pensionar("Anna", 70, true);
 
         // For-loop som går igenom alla biljetter
-        Biljett[] biljetter = { liam, simone, ingrid };
+        Biljett[] biljetter = { liam, simone, Anna };
         for (int i = 0; i < biljetter.length; i++) {
             visaBiljett(biljetter[i]);
         }
